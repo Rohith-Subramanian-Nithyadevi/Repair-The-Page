@@ -19,7 +19,6 @@ const navOpenBtn = document.querySelector("[data-nav-open-btn]");
 const navbarLinks = document.querySelectorAll("[data-nav-link]");
 
 const navElemArr = [overlay, navCloseBtn, navOpenBtn];
-const aboutItem = document.querySelector('.about-item');
 
 /**
  * close navbar when click on any navbar link
@@ -28,7 +27,7 @@ const aboutItem = document.querySelector('.about-item');
 for (let i = 0; i < navbarLinks.length; i++) { navElemArr.push(navbarLinks[i]); }
 
 /**
- * addd event on all elements for toggling navbar
+ * add event on all elements for toggling navbar
  */
 
 for (let i = 0; i < navElemArr.length; i++) {
@@ -50,28 +49,4 @@ const header = document.querySelector("[data-header]");
 window.addEventListener("scroll", function () {
   window.scrollY >= 400 ? header.classList.add("active")
     : header.classList.remove("active");
-}); 
-const aboutItemIcon = document.querySelector('.about-item-icon');
-
-    aboutItemIcon.addEventListener('mouseover', () => {
-   
-    });
-
-    aboutItemIcon.addEventListener('mouseout', () => {
-      aboutItemIcon.style.transform = 'rotate(0deg)';
-    }); 
-
-
-  
-    const abo = document.getElementById('abo');
-    
-    const heroImage = document.querySelector('.hero-banner img');
-
-    heroImage.addEventListener('mouseover', () => {
-      heroImage.style.transform = 'scale(0.1)';
-    });
-
-    heroImage.addEventListener('mouseout', () => {
-      heroImage.style.transform = 'scale(1)';
-
-    });
+});

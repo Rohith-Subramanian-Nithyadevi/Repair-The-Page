@@ -24,14 +24,14 @@
   --prussian-blue: hsl(200, 69%, 14%);
   --raisin-black-1: hsl(227, 29%, 13%);
   --raisin-black-2: hsl(229, 17%, 19%);
-  --yellow-green: hsl(184, 79%, 65%);
-  --orange-soda: hsl(204, 100%, 62%);
+  --yellow-green: hsl(89, 72%, 45%);
+  --orange-soda: hsl(9, 100%, 62%);
   --cultured-1: hsl(0, 0%, 93%);
   --cultured-2: hsl(192, 24%, 96%);
   --misty-rose: hsl(7, 56%, 91%);
   --alice-blue: hsl(210, 100%, 97%);
   --seashell: hsl(8, 100%, 97%);
-  --cadet: hsl(194, 100%, 75%);
+  --cadet: hsl(200, 15%, 43%);
   --white: hsl(0, 0%, 100%);
   --black: hsl(0, 0%, 0%);
   --opal: hsl(180, 20%, 62%);
@@ -142,7 +142,11 @@ body {
   #REUSED STYLE
 \*-----------------------------------*/
 
-.container { padding-inline: 15px; }
+.container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 15px;
+}
 
 button, a { transition: var(--transition); }
 
@@ -309,20 +313,20 @@ button, a { transition: var(--transition); }
 .header-top-link:is(:hover, :focus) { color: var(--orange-soda); }
 
 .header-top-link ion-icon {
-  color: var(-orange-soda);
+  color: var(--orange-soda);
   font-size: 15px;
   --ionicon-stroke-width: 60px;
 }
 
-.header-top .wraper,
-.header-top-social_list {
+.header-top .wrapper,
+.header-top-social-list {
   display: flex;
   align-items: center;
 }
 
-.header-top .wraper { gap: 20px; }
+.header-top .wrapper { gap: 20px; }
 
-.header-top-social_list { gap: 8px; }
+.header-top-social-list { gap: 8px; }
 
 .header-top-social-link {
   color: var(--white);
@@ -330,7 +334,7 @@ button, a { transition: var(--transition); }
 }
 
 .header-top-btn {
-  background: var(-orange-soda);
+  background: var(--orange-soda);
   color: var(--white);
   font-size: var(--fs-6);
   font-weight: var(--fw-700);
@@ -343,8 +347,6 @@ button, a { transition: var(--transition); }
   background: var(--white);
   padding-block: 25px;
 }
-
-.header-bottom .logo { margin-inline: 50px ; }
 
 .navbar {
   background: var(--white);
@@ -378,21 +380,21 @@ button, a { transition: var(--transition); }
 
 .navbar-top .logo img { width: 200px; }
 
-.nav-close_btn ion-icon {
+.nav-close-btn ion-icon {
   font-size: 20px;
   --ionicon-stroke-width: 45px;
   padding: 5px;
 }
 
-.nav-link {
+.navbar-link {
   color: var(--cadet);
   font-size: var(--fs-5);
   font-weight: var(--fw-600);
-  text-transform: lowercase;
+  text-transform: capitalize;
   padding-block: 15px;
 }
 
-.nav-link:is(:hover, :focus) { color: var(--orange-soda); }
+.navbar-link:is(:hover, :focus) { color: var(--orange-soda); }
 
 .overlay {
   position: fixed;
@@ -462,9 +464,6 @@ button, a { transition: var(--transition); }
   align-items: center;
   gap: 5px;
   margin-bottom: 20px;
-}
-div:hover {
-  transform: rotate(0deg) ;
 }
 
 .hero-subtitle ion-icon { color: var(--orange-soda); }
@@ -559,16 +558,12 @@ div:hover {
   transition: transform 0.3s ease;
 }
 
-.hero-content .btn:hover {
-  transform: rotate(0deg);
-}
-
 .hero-banner img {
   transition: transform 0.3s ease;
 }
 
 .hero-banner img:hover {
-  transform: scale(0.1);
+  transform: scale(1.03);
 
 }
 
@@ -605,7 +600,6 @@ div:hover {
 .service {
   background: var(--cultured-2);
   padding-block: var(--section-padding);
-  animation: rainbow 2s infinite;
 }
 
 .service-list {
@@ -613,7 +607,6 @@ div:hover {
   flex-wrap: wrap;
   justify-content: center;
   gap: 30px;
-  animation: rainbow 2s infinite;
 }
 
 .service-card {
@@ -622,14 +615,12 @@ div:hover {
   text-align: center;
   padding: 40px 30px;
   box-shadow: var(--shadow-2);
-  animation: rainbow 2s infinite;
 }
 
 .service-card .card-icon {
   width: max-content;
   margin-inline: auto;
   margin-bottom: 20px;
-  animation: rainbow 2s infinite;
 }
 
 .service-card .card-title { margin-bottom: 15px; }
@@ -641,7 +632,6 @@ div:hover {
   font-size: var(--fs-5);
   line-height: 1.8;
   margin-bottom: 25px;
-  animation: rainbow 2s infinite;
 }
 
 .service-card .card-link {
@@ -652,10 +642,6 @@ div:hover {
   justify-content: center;
   align-items: center;
   gap: 5px;
-  animation: rainbow 2s infinite;
-}
-div:hover {
-  transform: rotate(0deg) ;
 }
 .service-card:is(:hover, :focus) .card-link { color: var(--orange-soda); }
 
@@ -668,24 +654,13 @@ div:hover {
   height: 4px;
   background: var(--orange-soda);
   transition: var(--transition);
-  animation: rainbow 2s infinite;
 }
 
-@keyframes rainbow {
-  0% { color: red; }
-  16.67% { color: orange; }
-  33.33% { color: yellow; }
-  50% { color: green; }
-  66.67% { color: blue; }
-  83.33% { color: indigo; }
-  100% { color: violet; }
-}
 
 
 
 .service-card:is(:hover, :focus)::after {
   width: 100%;
-  animation: rainbow 2s infinite;
 }
 
 
@@ -756,7 +731,6 @@ div:hover {
 .property-card .card-content {
   padding: 30px 15px 15px;
   border-bottom: 1px solid hsla(0, 0%, 0%, 0.1);
-  background:#a3f0fa;
 }
 
 .card-price {
@@ -916,7 +890,7 @@ div {
   box-shadow: var(--shadow-1);
 }
 
-.features-card:is(:hover, :focus) { background: var(--pink); }
+.features-card:is(:hover, :focus) { background: var(--orange-soda); }
 
 .features-card .card-icon {
   background: var(--seashell);
@@ -927,10 +901,6 @@ div {
   place-items: center;
   border-radius: 50%;
   font-size: 28px;
-}
-
-.card-btn:hover {
-  color: #ff5733; 
 }
 
 .features-card .card-icon ion-icon { --ionicon-stroke-width: 20px; }
@@ -947,15 +917,15 @@ div {
 .features-card:is(:hover, :focus) .card-title { color: var(--white); }
 
 .features-card .card-btn {
-  background: var(--yellow-green);
+  background: var(--white);
   color: var(--cadet);
   position: absolute;
   bottom: 0;
   left: 50%;
-  transform: translate(-40%, 50%);
+  transform: translate(-50%, 50%);
   width: 40px;
   height: 40px;
-  display: flex;
+  display: grid;
   place-items: center;
   font-size: 20px;
   border-radius: 50%;
@@ -975,7 +945,7 @@ div {
 
 .blog { padding-block: var(--section-padding); }
 
-.blog-card { box-shadow: var(--shadow--); }
+.blog-card { box-shadow: var(--shadow-1); }
 
 .blog-card .card-banner {
   overflow: hidden;
@@ -1050,12 +1020,9 @@ div {
 }
 
 .cta-card {
-  background: var(--cadet);
+  background: var(--orange-soda);
   padding: 50px 25px;
   box-shadow: var(--shadow-2);
-}
-div:hover {
-  transform: rotate(0deg) ;
 }
 .cta-card .card-content {
   max-width: max-content;
@@ -1068,23 +1035,6 @@ div:hover {
   line-height: 1.3;
   margin-bottom: 15px;
 }
-@keyframes moveAround {
-  0% {
-    transform: translate(0, 0);
-  }
-  25% {
-    transform: translate(100px, 0);
-  }
-  50% {
-    transform: translate(100px, 100px);
-  }
-  75% {
-    transform: translate(0, 100px);
-  }
-  100% {
-    transform: translate(0, 0);
-  }
-}
 .cta-card .card-text {
   color: var(--white);
   font-size: var(--fs-5);
@@ -1094,7 +1044,8 @@ div:hover {
 .cta-btn {
   display: flex;
   align-items: center;
-  gap: 200px;
+  gap: 15px;
+  width: max-content;
   color: var(--black);
   background: var(--white);
   box-shadow: var(--shadow-2);
@@ -1103,9 +1054,8 @@ div:hover {
 }
 
 .cta-btn:is(:hover, :focus) {
-  background: none;
-  color: var(--blue);
-  border-color: transparent;
+  color: var(--white);
+  border-color: var(--black);
 }
 
 .cta-btn::before { background: var(--black); }
@@ -1145,7 +1095,7 @@ div:hover {
 }
 
 .contact-list {
-  display: flex;
+  display: grid;
   gap: 15px;
   margin-bottom: 30px;
 }
@@ -1163,7 +1113,7 @@ div:hover {
   transition: var(--transition);
 }
 
-.contact-link:is(:hover, :focus) span { color: var(--prussian-blue); }
+.contact-link:is(:hover, :focus) span { color: var(--orange-soda); }
 
 .social-list {
   display: flex;
@@ -1361,6 +1311,12 @@ div:hover {
 
   .footer { margin-bottom: 0; }
 
+  .footer-link-box {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+
 }
 
 
@@ -1489,9 +1445,9 @@ div:hover {
     --fs-5: 1rem;
 
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
-    padding: 200px;
+    padding: 80px 60px;
   }
 
   .cta-card :is(.card-content, .cta-btn) { margin: 0; }
